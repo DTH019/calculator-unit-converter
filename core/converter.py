@@ -1,7 +1,7 @@
-""""Chuyển đổi đơn vị (chiều dài)"""
+"""Chuyển đổi đơn vị (chiều dài)"""
 class ConverterError(Exception):
-    pass
-""""Lỗi khi chuyển đổi đơn vị"""""
+    """"Lỗi khi chuyển đổi đơn vị"""""
+
 
 #Ta lấy đơn vị chuẩn là mét
 LENGTH_UNITS={
@@ -32,10 +32,21 @@ FROM_UNITS={
     "F": lambda c: c*9/5 +32,
     "K": lambda c: c+273,
 }
+AREA_UNITS={
+    "m2":1,
+    "cm2":0.001,
+    "mm2":0.00001,
+    "ha":10000,
+    "km2":1000000,
+    "acres":4046.8564224,
+    "ft2":0.09290304,
+    "in2":0.00064516,
+}
 ABSOLUTE_ZERO= -273
 UNIT_GROUPS={
     "length":LENGTH_UNITS,
     "mass":MASS_UNITS,
+    "area":AREA_UNITS,
 }
 
 def chuyen_doi(value, from_unit, to_unit, group="length"):
@@ -67,7 +78,7 @@ if __name__ == "__main__":
         (0, "C", "K", "temperature"), (-40, "C", "F", "temperature"),
         (0, "K", "C", "temperature"), (-459.67, "F", "K", "temperature"),
         (-300, "C", "K", "temperature"), (1, "kg", "m", "length"),
-        (1, "kg", "g", "abc"),
+        (1, "kg", "g", "abc"),(1, "ha", "m2", "area"),
     ]:
         try:
             print(gia_tri, goc,"=" ,chuyen_doi(gia_tri, goc, dich,nhom),dich)
