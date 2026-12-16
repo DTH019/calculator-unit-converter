@@ -61,6 +61,7 @@ def _eval(node):# đệ quy đánh giá nút
 #Nhận biểu thức, trả kết quả
 def tinhtoan(expression):
     exp=expression.strip()
+    exp = exp.replace("x", "*").replace("×", "*").replace("^", "**").replace("÷", "/")
     if not exp:
         raise CalculatorError("Biểu thức trống!")
     exp= exp.replace("x","*").replace("^","**").replace("÷","/")

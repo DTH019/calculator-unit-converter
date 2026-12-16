@@ -12,6 +12,12 @@ class TestConverter(unittest.TestCase):
         self.assertEqual(chuyen_doi(32,"F","C","temperature"),0)
         self.assertEqual(chuyen_doi(400,"K","C","temperature"), 127)
         self.assertEqual(chuyen_doi(-40,"C","F","temperature"), -40)
+
+    def test_dien_tich(self):
+        self.assertEqual(chuyen_doi(1, "m2", "cm2", "area"), 10000)
+        self.assertEqual(chuyen_doi(1, "m2", "mm2", "area"), 1000000)
+        self.assertEqual(chuyen_doi(1, "ha", "m2", "area"), 10000)
+        self.assertEqual(chuyen_doi(1, "km2", "ha", "area"), 100)
     def test_cung_don_vi(self):
         self.assertEqual(chuyen_doi(100,"cm","cm","length"),100)
     def test_don_vi_sai(self):
