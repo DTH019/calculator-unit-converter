@@ -1,4 +1,7 @@
 """Chuyển đổi đơn vị (chiều dài)"""
+from tokenize import group
+
+
 class ConverterError(Exception):
     """"Lỗi khi chuyển đổi đơn vị"""""
 
@@ -69,6 +72,14 @@ def chuyen_doi(value, from_unit, to_unit, group="length"):
     if result.is_integer():
         result=int(result)
     return result
+
+def lay_nhom():
+    return list(UNIT_GROUPS)+["temperature"]
+
+def lay_don_vi(group):
+    if group=="temperature":
+        return list(TO_UNITS)
+    return list(UNIT_GROUPS[group].keys())
 
 if __name__ == "__main__":
     for gia_tri, goc, dich, nhom  in  [(100, "cm", "m", "length"), (1, "mile", "km", "length"),
